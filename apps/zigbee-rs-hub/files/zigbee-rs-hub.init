@@ -83,6 +83,8 @@ start_service() {
 		--log-level "$log_level"
 	[ -n "$token" ] && procd_set_param env ZRH_TOKEN="$token"
 	procd_set_param respawn 3600 5 0
+	# time to save the data at a stop; procd's default is 5 s
+	procd_set_param term_timeout 75
 	procd_set_param stdout 1
 	procd_set_param stderr 1
 	procd_close_instance
